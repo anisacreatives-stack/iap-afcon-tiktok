@@ -443,3 +443,8 @@ html { scroll-behavior: auto; }
 .amb-star { grid-template-columns: 1.1fr 1fr; }
 .amb-star img { height: clamp(250px, 44vh, 440px); width: auto; max-width: 125%; max-height: none; justify-self: center; margin-left: -6%; }
 @media (max-width: 900px) { .amb-star img { height: 240px; margin: 0 auto; } }
+
+/* line up the pink bars along each row */
+.stat { display: flex; flex-direction: column; }
+.stat > :last-child { margin-bottom: 14px; }
+.stat::after { margin-top: auto; }
