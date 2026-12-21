@@ -469,3 +469,50 @@ html { scroll-behavior: auto; }
 .amb-grid.solo { grid-template-columns: minmax(0, 900px); }
 .amb-grid.solo .amb-star { grid-template-columns: 1fr 1.2fr; }
 .amb-grid.solo .amb-star p { font-size: 18px; }
+
+/* ===== Join the campaign + benefits ===== */
+.quote { margin: 0 0 clamp(16px, 3vh, 30px); font-family: var(--display); font-size: clamp(26px, 3.6vh, 38px); line-height: 1.05; color: var(--pink); }
+.quote cite { display: block; margin-top: 6px; font-family: var(--body); font-style: italic; font-size: 14px; color: var(--navy); }
+.join { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: clamp(18px, 3vw, 40px); align-items: stretch; }
+.tt-card { background: var(--pink); color: #fff; border-radius: 16px; padding: clamp(20px, 3vh, 32px); box-shadow: 0 20px 50px rgba(229,39,144,.3); }
+.badge.light { background: #fff; color: var(--pink); }
+.tt-card h3 { font-family: var(--display); font-weight: 400; font-size: clamp(34px, 5vh, 52px); line-height: 1; margin: 12px 0 4px; }
+.tt-card .amount { display: block; font-family: var(--display); font-size: clamp(56px, 9vh, 96px); line-height: .95; color: #fff; }
+.tt-card .tt-split { font-weight: 700; margin: 6px 0 12px; color: var(--yellow); font-size: 16px; }
+.tt-card p { margin: 0; font-size: 16px; line-height: 1.45; }
+.std-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.std { background: #fff; border-top: 5px solid var(--navy); border-radius: 12px; padding: 14px 16px; box-shadow: 0 8px 24px rgba(18,73,109,.08); }
+.std.hl { border-top-color: var(--pink); }
+.std b { display: block; color: var(--navy); font-size: 16px; text-transform: uppercase; letter-spacing: .03em; }
+.std span { display: block; font-family: var(--display); font-size: clamp(32px, 4.6vh, 44px); line-height: 1; color: var(--navy); margin: 4px 0; }
+.std.hl span { color: var(--pink); }
+.std small { display: block; font-size: 14px; line-height: 1.35; color: var(--muted); }
+.bt-wrap { overflow-x: auto; }
+table.bt { width: 100%; border-collapse: collapse; font-size: clamp(12px, 1.6vh, 15px); min-width: 760px; }
+.bt th, .bt td { padding: clamp(4px, .8vh, 8px) 10px; text-align: center; border-bottom: 1px solid rgba(255,255,255,.1); white-space: normal; vertical-align: middle; }
+.bt td:first-child { white-space: normal; }
+.bt thead th { background: var(--navy); text-transform: uppercase; letter-spacing: .04em; font-size: 13px; line-height: 1.2; }
+.bt thead th small { text-transform: none; letter-spacing: 0; font-weight: 600; color: var(--yellow); }
+.bt thead th:first-child { background: transparent; text-align: left; }
+.bt thead th.tt { background: var(--pink); }
+.bt thead th.tt small { color: #fff; }
+.bt tbody th { text-align: left; font-weight: 600; color: #fff; }
+.bt tbody td { color: rgba(255,255,255,.85); }
+.bt tbody td:nth-child(2) { background: rgba(229,39,144,.18); color: #fff; font-weight: 700; }
+.bt td.y { color: var(--yellow); font-weight: 800; font-size: 1.15em; }
+.bt tbody td.y:nth-child(2) { color: #fff; }
+.bt td.n { opacity: .4; }
+.bt tr.tt-head th { text-align: left; padding-top: clamp(8px, 1.4vh, 14px); color: var(--pink); text-transform: uppercase; letter-spacing: .08em; font-size: 13px; border-bottom: 2px solid var(--pink); }
+.bt tr.tt-row th { color: #fff; }
+.bt th:last-child, .bt td:last-child { text-align: center; }
+@media (max-width: 900px) { .join { grid-template-columns: 1fr; } }
+.bt tbody th { background: transparent; text-transform: none; letter-spacing: 0; font-size: inherit; padding-left: 0; }
+.bt tbody th, .bt tbody td { padding-top: clamp(3px, .55vh, 7px); padding-bottom: clamp(3px, .55vh, 7px); }
+.bt tr.tt-head th { background: transparent; padding-left: 0; }
+#benefits .title { margin-bottom: 10px; }
+#benefits .source { margin-top: 8px; font-size: 13px; }
+#benefits .title { font-size: clamp(34px, min(4.2vw, 6vh), 60px); }
+#benefits .eyebrow { margin-bottom: 4px; }
+.deck > #benefits.slide { padding-top: 62px; padding-bottom: 70px; }
+#benefits .source { display: none; }
+.std-note { margin: 10px 0 0; font-size: 13px; font-style: italic; color: var(--muted); line-height: 1.35; }
