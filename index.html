@@ -8,7 +8,7 @@
 <meta name="description" content="A private proposal from It's a Penalty to TikTok for AFCON 2027 in Kenya, Tanzania and Uganda.">
 <meta name="theme-color" content="#0f2a3d">
 <link rel="preload" href="fonts/bebas-neue-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=2">
+<link rel="stylesheet" href="styles.css?v=3">
 <link rel="icon" href="img/favicon.png">
 </head>
 <body>
@@ -75,21 +75,16 @@
 <section class="slide section dark" id="films">
   <div class="wrap">
     <p class="eyebrow reveal">Watch our work</p>
-    <h2 class="title reveal">Our <span class="pink">FIFA World Cup 2026</span> films</h2>
+    <h2 class="title reveal">Our <span class="pink">campaign films</span></h2>
     <p class="lede reveal">Short films fronted by football’s biggest names, screened in-flight by American Airlines, British Airways and Emirates and shared across social media during the tournament.</p>
-    <div class="films">
-      <figure class="film reveal">
-        <div class="film-frame">
-          <button class="film-play" data-src="https://www.youtube-nocookie.com/embed/jVx8e0P5SzE?rel=0&amp;modestbranding=1&amp;playsinline=1&amp;autoplay=1" aria-label="Play: The Game Affects Millions, So Does Trafficking." style="background-image:url(https://i.ytimg.com/vi/jVx8e0P5SzE/hqdefault.jpg)"><span></span></button>
-        </div>
-        <figcaption>The Game Affects Millions, So Does Trafficking. <span>North America 2026 campaign film</span></figcaption>
-      </figure>
-      <figure class="film reveal">
-        <div class="film-frame">
-          <button class="film-play" data-src="https://player.vimeo.com/video/1209562902?h=8715e4c664&amp;title=0&amp;byline=0&amp;portrait=0&amp;autoplay=1" aria-label="Play: Behind the scenes with our ambassadors" style="background-image:url(img/filming.jpg)"><span></span></button>
-        </div>
-        <figcaption>Behind the scenes with our ambassadors <span>Raw, fun and made for social</span></figcaption>
-      </figure>
+    <div class="reel reveal" id="reel" aria-roledescription="carousel" aria-label="Campaign films">
+      <div class="reel-stage" id="reelStage"></div>
+      <div class="reel-bar">
+        <button class="reel-arrow" id="reelPrev" aria-label="Previous film">‹</button>
+        <div class="reel-info"><b id="reelTitle"></b><span id="reelSub"></span></div>
+        <button class="reel-arrow" id="reelNext" aria-label="Next film">›</button>
+      </div>
+      <div class="reel-dots" id="reelDots"></div>
     </div>
     <p class="film-credit reveal"><img src="img/logos/sheep-street-films.png" alt="Sheep Street Films" width="300" height="299" loading="lazy"><span>Shot and produced by Sheep Street Films</span></p>
   </div>
@@ -383,12 +378,26 @@
 </section>
 </main>
 
+<div class="player" id="player" role="dialog" aria-modal="true" aria-label="Film player" hidden>
+  <div class="player-box" id="playerBox">
+    <div class="player-frame" id="playerFrame"></div>
+    <div class="player-bar">
+      <button class="reel-arrow" id="playPrev" aria-label="Previous film">‹</button>
+      <div class="reel-info"><b id="playTitle"></b><span id="playSub"></span></div>
+      <button class="reel-arrow" id="playNext" aria-label="Next film">›</button>
+    </div>
+  </div>
+  <button class="player-close" id="playerClose" aria-label="Close film">×</button>
+</div>
+
 <div class="controls">
   <span class="counter" aria-live="polite"><b id="cur">1</b> / <span id="tot">1</span></span>
   <button class="ctl" id="prev" aria-label="Previous slide">←</button>
   <button class="ctl" id="next" aria-label="Next slide">→</button>
 </div>
 
-<script src="main.js?v=2"></script>
+<script src="films.js?v=2"></script>
+<script src="main.js?v=3"></script>
+<script src="reel.js?v=1"></script>
 </body>
 </html>

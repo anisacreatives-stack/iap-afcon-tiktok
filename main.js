@@ -69,6 +69,7 @@
     setTimeout(function () { s.querySelectorAll('[data-count]').forEach(countUp); }, 250);
     if (i === 0) document.querySelector('.hero').classList.add('ready');
     index = i;
+    try { window.dispatchEvent(new Event('deckchange')); } catch (e) {}
     cur.textContent = i + 1;
     bar.style.transform = 'scaleX(' + (slides.length > 1 ? i / (slides.length - 1) : 1) + ')';
     prevBtn.disabled = i === 0;
@@ -102,7 +103,7 @@
     go(slides.indexOf(t.closest('.slide')));
   });
   document.addEventListener('keydown', function (e) {
-    if (e.target.closest('input, textarea, select, iframe')) return;
+    if (window.REEL_OPEN || e.target.closest('input, textarea, select, iframe')) return;
     var k = e.key;
     if (k === 'ArrowRight' || k === 'PageDown' || (k === ' ' && !e.shiftKey)) { e.preventDefault(); go(index + 1); }
     else if (k === 'ArrowLeft' || k === 'PageUp' || (k === ' ' && e.shiftKey)) { e.preventDefault(); go(index - 1); }
@@ -113,7 +114,7 @@
   var sx = null, sy = null;
   document.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
   document.addEventListener('touchend', function (e) {
-    if (sx === null) return;
+    if (sx === null || window.REEL_OPEN) return;
     var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
     if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) go(index + (dx < 0 ? 1 : -1));
     sx = sy = null;
