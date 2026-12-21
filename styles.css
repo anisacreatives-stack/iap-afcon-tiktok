@@ -466,3 +466,6 @@ html { scroll-behavior: auto; }
 .phone-ghost.short { height: 40px; width: 70%; }
 .phone figcaption { margin-top: 12px; font-size: 13px; text-align: center; opacity: .65; }
 @media (max-width: 900px) { .alerts { grid-template-columns: 1fr; } .phone-screen { height: auto; } }
+.amb-grid.solo { grid-template-columns: minmax(0, 900px); }
+.amb-grid.solo .amb-star { grid-template-columns: 1fr 1.2fr; }
+.amb-grid.solo .amb-star p { font-size: 18px; }
